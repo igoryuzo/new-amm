@@ -21,11 +21,39 @@ import { ConstantProductCurve } from "./ConstantProductCurve";
 import { DraggablePoint } from "./DraggablePoint";
 import { ProjectionLines } from "./ProjectionLines";
 import { FeeVisualization } from "./FeeVisualization";
+import { VersionSelector } from "@/components/VersionSelector";
+import { useVersion } from "@/hooks/useVersion";
+import { V3ConcentratedLiquidityChart } from "./V3ConcentratedLiquidityChart";
+import { V4HooksChart } from "./V4HooksChart";
 
 const INITIAL_K = 10000;
 const INITIAL_X = 100;
 
 export function AmmChart() {
+  const [version, setVersion] = useVersion();
+
+  if (version === "v3") {
+    return (
+      <div className="w-full">
+        <VersionSelector value={version} onChange={setVersion} />
+        <V3ConcentratedLiquidityChart />
+      </div>
+    );
+  }
+
+  if (version === "v4") {
+    return (
+      <div className="w-full">
+        <VersionSelector value={version} onChange={setVersion} />
+        <V4HooksChart />
+      </div>
+    );
+  }
+
+  return <V2AmmChart version={version} setVersion={setVersion} />;
+}
+
+function V2AmmChart({ version, setVersion }: { version: "v2" | "v3" | "v4"; setVersion: (v: "v2" | "v3" | "v4") => void }) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [k, setK] = useState(INITIAL_K);
   const [startX, setStartX] = useState(INITIAL_X);
@@ -82,6 +110,7 @@ export function AmmChart() {
 
   return (
     <div className="w-full">
+      <VersionSelector value={version} onChange={setVersion} />
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Chart */}
         <div className="flex-1 min-w-0">

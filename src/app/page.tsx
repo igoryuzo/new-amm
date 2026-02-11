@@ -16,16 +16,22 @@ export default function Home() {
             Automated Market Makers
           </h1>
           <p className="text-lg text-brown-400 max-w-2xl leading-relaxed">
-            An interactive deep dive into the{" "}
-            <span className="text-brown-600 font-semibold">x · y = k</span>{" "}
-            constant product formula, Uniswap V2&apos;s contract architecture,
-            and the Solidity that makes it all work.
+            An interactive deep dive into Uniswap{" "}
+            <span className="text-brown-600 font-semibold">V2</span>,{" "}
+            <span className="text-accent-blue font-semibold">V3</span>, and{" "}
+            <span className="text-purple-500 font-semibold">V4</span> —
+            from the constant product formula to concentrated liquidity,
+            hooks, and flash accounting. All code sourced from the official
+            Uniswap GitHub repos.
           </p>
           <div className="flex gap-3 mt-6 flex-wrap">
             <Tag>Uniswap V2</Tag>
+            <Tag>Uniswap V3</Tag>
+            <Tag>Uniswap V4</Tag>
             <Tag>Constant Product</Tag>
+            <Tag>Concentrated Liquidity</Tag>
+            <Tag>Hooks</Tag>
             <Tag>Solidity</Tag>
-            <Tag>DeFi</Tag>
           </div>
         </header>
 
@@ -34,7 +40,7 @@ export default function Home() {
           {/* 1. Interactive Chart */}
           <section>
             <h2 className="text-2xl font-bold text-brown-700 mb-2">
-              The x · y = k Curve
+              The x &middot; y = k Curve
             </h2>
             <p className="text-brown-400 mb-6 max-w-2xl">
               The constant product formula defines a hyperbola where every swap
@@ -58,14 +64,41 @@ export default function Home() {
         {/* Footer */}
         <footer className="mt-20 pt-8 border-t border-cream-300 text-center">
           <p className="text-sm text-brown-300">
-            Built for learning. Reference:{" "}
+            Built for learning. References:{" "}
             <a
               href="https://docs.uniswap.org/contracts/v2/overview"
               target="_blank"
               rel="noopener noreferrer"
               className="text-brown-400 underline underline-offset-2 hover:text-brown-600"
             >
-              Uniswap V2 Docs
+              V2 Docs
+            </a>
+            {" | "}
+            <a
+              href="https://docs.uniswap.org/contracts/v3/overview"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brown-400 underline underline-offset-2 hover:text-brown-600"
+            >
+              V3 Docs
+            </a>
+            {" | "}
+            <a
+              href="https://docs.uniswap.org/contracts/v4/overview"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brown-400 underline underline-offset-2 hover:text-brown-600"
+            >
+              V4 Docs
+            </a>
+            {" | "}
+            <a
+              href="https://github.com/Uniswap"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brown-400 underline underline-offset-2 hover:text-brown-600"
+            >
+              GitHub
             </a>
           </p>
         </footer>

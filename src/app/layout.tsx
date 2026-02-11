@@ -13,9 +13,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AMM Deep Dive — Understanding Automated Market Makers",
+  title: "AMM Deep Dive — Uniswap V2, V3 & V4",
   description:
-    "Interactive guide to Uniswap V2 AMM mechanics: x·y=k curve, contract architecture, and Solidity implementation.",
+    "Interactive guide to Uniswap V2/V3/V4 AMM mechanics: constant product curves, concentrated liquidity, hooks, contract architecture, and exact Solidity implementation from official repos.",
 };
 
 export default function RootLayout({
