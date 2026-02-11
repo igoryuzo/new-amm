@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-cream-50: #fefdfb;
+  --color-cream-100: #fdf8f0;
+  --color-cream-200: #f5ead6;
+  --color-cream-300: #e8d5b4;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-brown-300: #a68b6b;
+  --color-brown-400: #8b6f47;
+  --color-brown-500: #6b4f2e;
+  --color-brown-600: #4a3520;
+  --color-brown-700: #3a2a18;
+  --color-brown-800: #2a1e12;
+
+  --color-gold-400: #d4a843;
+  --color-gold-500: #c49a38;
+  --color-gold-600: #a6822e;
+
+  --color-accent-blue: #5b8fa8;
+  --color-accent-green: #6b9e6b;
+  --color-accent-red: #c46b5b;
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream-50);
+  color: var(--color-brown-700);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--color-gold-400);
+  color: var(--color-brown-800);
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.animate-dash {
+  animation: dash-flow 1s linear infinite;
 }
