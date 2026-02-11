@@ -46,10 +46,10 @@ export function V4HooksChart() {
   const addressValue = Array.from(enabledBits).reduce((acc, bit) => acc | (1 << bit), 0);
   const addressHex = `0x${addressValue.toString(16).padStart(4, "0")}`;
 
-  const W = 700, H = 300;
-  const stepW = 90;
-  const startX = 30;
-  const centerY = 100;
+  const W = 750, H = 220;
+  const stepW = 100;
+  const startX = 20;
+  const centerY = 80;
 
   // Category colors
   const catColor: Record<string, string> = {
@@ -62,7 +62,7 @@ export function V4HooksChart() {
 
   return (
     <div>
-      <div className="bg-cream-100 rounded-xl border border-cream-300 p-4">
+      <div className="bg-cream-100 rounded-xl border border-cream-300 p-4 overflow-x-auto">
         {/* Lifecycle diagram */}
         <h4 className="text-xs font-semibold text-brown-500 uppercase tracking-wide mb-3">
           Hooks Lifecycle: Swap Execution
@@ -75,7 +75,7 @@ export function V4HooksChart() {
           </defs>
 
           {LIFECYCLE_STEPS.map((step, i) => {
-            const x = startX + i * (stepW + 15);
+            const x = startX + i * (stepW + 18);
             const isHook = step.id === "before" || step.id === "after";
             return (
               <g key={step.id}>
@@ -90,12 +90,11 @@ export function V4HooksChart() {
                   opacity={isHook ? 0.15 : 0.1}
                   stroke={step.color}
                   strokeWidth={isHook ? 2.5 : 1.5}
-                  strokeDasharray={isHook ? "none" : "none"}
                 />
-                <text x={x + stepW / 2} y={centerY - 2} textAnchor="middle" fill={step.color} fontSize={10} fontWeight={700} fontFamily="var(--font-mono)">
+                <text x={x + stepW / 2} y={centerY - 2} textAnchor="middle" fill={step.color} fontSize={9} fontWeight={700} fontFamily="var(--font-mono)">
                   {step.label}
                 </text>
-                <text x={x + stepW / 2} y={centerY + 14} textAnchor="middle" fill={step.color} fontSize={7.5} opacity={0.8}>
+                <text x={x + stepW / 2} y={centerY + 14} textAnchor="middle" fill={step.color} fontSize={7} opacity={0.8}>
                   {step.desc}
                 </text>
 
@@ -104,7 +103,7 @@ export function V4HooksChart() {
                   <line
                     x1={x + stepW}
                     y1={centerY}
-                    x2={x + stepW + 12}
+                    x2={x + stepW + 15}
                     y2={centerY}
                     stroke="#a68b6b"
                     strokeWidth={1.5}
@@ -128,8 +127,8 @@ export function V4HooksChart() {
           })}
 
           {/* Flash accounting label */}
-          <rect x={startX - 5} y={centerY + 40} width={LIFECYCLE_STEPS.length * (stepW + 15) - 10} height={25} rx={6} fill="#8b5cf6" opacity={0.06} stroke="#8b5cf6" strokeWidth={1} strokeDasharray="4 2" />
-          <text x={startX + (LIFECYCLE_STEPS.length * (stepW + 15)) / 2 - 10} y={centerY + 57} textAnchor="middle" fill="#8b5cf6" fontSize={9} fontWeight={600}>
+          <rect x={startX - 5} y={centerY + 40} width={LIFECYCLE_STEPS.length * (stepW + 18) - 14} height={25} rx={6} fill="#8b5cf6" opacity={0.06} stroke="#8b5cf6" strokeWidth={1} strokeDasharray="4 2" />
+          <text x={startX + (LIFECYCLE_STEPS.length * (stepW + 18)) / 2 - 10} y={centerY + 57} textAnchor="middle" fill="#8b5cf6" fontSize={9} fontWeight={600}>
             Flash Accounting — all deltas tracked in EIP-1153 transient storage
           </text>
         </svg>
@@ -163,12 +162,17 @@ export function V4HooksChart() {
         </div>
 
         {/* Address display */}
-        <div className="bg-cream-200 rounded-lg px-3 py-2 font-mono text-xs text-brown-600">
-          <span className="text-brown-400">Hook address suffix: </span>
-          <span className="text-purple-600 font-bold">{addressHex}</span>
-          <span className="text-brown-300 ml-2">
-            ({enabledBits.size} permission{enabledBits.size !== 1 ? "s" : ""} enabled = {addressValue.toString(2).padStart(14, "0")})
-          </span>
+        <div className="bg-cream-200 rounded-lg px-3 py-2 font-mono text-xs text-brown-600 overflow-x-auto">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="text-brown-400">Hook address suffix:</span>
+            <span className="text-purple-600 font-bold">{addressHex}</span>
+            <span className="text-brown-300">
+              ({enabledBits.size} permission{enabledBits.size !== 1 ? "s" : ""})
+            </span>
+          </div>
+          <div className="text-brown-300 mt-1 break-all">
+            {addressValue.toString(2).padStart(14, "0")}
+          </div>
         </div>
       </div>
     </div>

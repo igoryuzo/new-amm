@@ -98,7 +98,7 @@ export function ArchitectureSection() {
 /* V3 Architecture Diagram */
 function V3ArchitectureDiagram() {
   return (
-    <div className="bg-cream-100 rounded-xl border border-cream-300 p-6 mt-6">
+    <div className="bg-cream-100 rounded-xl border border-cream-300 p-6 mt-6 overflow-x-auto">
       <h3 className="text-sm font-semibold text-brown-600 uppercase tracking-wide mb-4">
         V3 Architecture: Fee Tiers + NFT Positions
       </h3>
@@ -184,7 +184,7 @@ function V3ArchitectureDiagram() {
 /* V4 Architecture Diagram */
 function V4ArchitectureDiagram() {
   return (
-    <div className="bg-cream-100 rounded-xl border border-cream-300 p-6 mt-6">
+    <div className="bg-cream-100 rounded-xl border border-cream-300 p-6 mt-6 overflow-x-auto">
       <h3 className="text-sm font-semibold text-brown-600 uppercase tracking-wide mb-4">
         V4 Architecture: Singleton + Hooks
       </h3>
@@ -248,9 +248,9 @@ function V4ArchitectureDiagram() {
         <rect x={200} y={170} width={510} height={90} rx={12} fill="#6b9e6b" opacity={0.08} stroke="#6b9e6b" strokeWidth={1.5} />
         <text x={210} y={190} fill="#6b9e6b" fontSize={10} fontWeight={700}>FLASH ACCOUNTING (EIP-1153 Transient Storage)</text>
 
-        <text x={220} y={212} fill="#6b9e6b" fontSize={9} fontFamily="var(--font-mono)">1. unlock() sets Lock = true</text>
-        <text x={220} y={227} fill="#6b9e6b" fontSize={9} fontFamily="var(--font-mono)">2. Caller does swap/modifyLiquidity in callback -- deltas accumulate</text>
-        <text x={220} y={242} fill="#6b9e6b" fontSize={9} fontFamily="var(--font-mono)">3. settle()/take() resolve deltas, NonzeroDeltaCount must == 0 to return</text>
+        <text x={220} y={212} fill="#6b9e6b" fontSize={8.5} fontFamily="var(--font-mono)">1. unlock() sets Lock = true</text>
+        <text x={220} y={227} fill="#6b9e6b" fontSize={8.5} fontFamily="var(--font-mono)">2. Caller does swap/modifyLiquidity in callback — deltas accumulate</text>
+        <text x={220} y={242} fill="#6b9e6b" fontSize={8.5} fontFamily="var(--font-mono)">3. settle()/take() resolve deltas, NonzeroDeltaCount must == 0</text>
 
         {/* Hook Permission Bits */}
         <rect x={200} y={280} width={510} height={80} rx={12} fill="#8b5cf6" opacity={0.05} stroke="#8b5cf6" strokeWidth={1} strokeDasharray="4 3" />
@@ -259,26 +259,26 @@ function V4ArchitectureDiagram() {
         {/* Bit labels */}
         {[
           "13: beforeInit", "12: afterInit", "11: beforeAddLiq", "10: afterAddLiq",
-          "9: beforeRemoveLiq", "8: afterRemoveLiq", "7: beforeSwap", "6: afterSwap",
-          "5: beforeDonate", "4: afterDonate", "3: swapReturnDelta", "2: afterSwapDelta",
-          "1: addLiqDelta", "0: removeLiqDelta"
+          "9: beforeRemLiq", "8: afterRemLiq", "7: beforeSwap", "6: afterSwap",
+          "5: beforeDonate", "4: afterDonate", "3: swapRetDelta", "2: afterSwpDelta",
+          "1: addLiqDelta", "0: remLiqDelta"
         ].map((label, i) => (
           <g key={i}>
             <rect
-              x={215 + (i % 7) * 70}
+              x={215 + (i % 7) * 68}
               y={310 + Math.floor(i / 7) * 20}
-              width={65}
+              width={63}
               height={16}
               rx={3}
               fill="#8b5cf6"
               opacity={0.12}
             />
             <text
-              x={247 + (i % 7) * 70}
+              x={246 + (i % 7) * 68}
               y={321 + Math.floor(i / 7) * 20}
               textAnchor="middle"
               fill="#7c3aed"
-              fontSize={7}
+              fontSize={6.5}
               fontFamily="var(--font-mono)"
             >
               {label}

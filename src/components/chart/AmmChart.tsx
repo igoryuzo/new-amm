@@ -172,13 +172,12 @@ function V2AmmChart({ version, setVersion }: { version: "v2" | "v3" | "v4"; setV
               showTrade={trade !== null}
             />
 
-            {/* Trade point (draggable) */}
+            {/* Trade point (visual indicator) */}
             {trade && (
               <DraggablePoint
                 x={trade.tradeX}
                 y={trade.tradeY}
                 isDragging={isDragging}
-                handlers={handlers}
               />
             )}
 
@@ -216,31 +215,16 @@ function V2AmmChart({ version, setVersion }: { version: "v2" | "v3" | "v4"; setV
               x · y = {k.toLocaleString()}
             </text>
 
-            {/* Drag hint area (invisible, covers curve region) */}
-            {!trade && (
-              <rect
-                x={c.padding.left}
-                y={c.padding.top}
-                width={c.viewBox.width - c.padding.left - c.padding.right}
-                height={c.viewBox.height - c.padding.top - c.padding.bottom}
-                fill="transparent"
-                style={{ cursor: "crosshair" }}
-                {...handlers}
-              />
-            )}
-
-            {/* If trade active, full SVG captures drag events */}
-            {trade && !isDragging && (
-              <rect
-                x={c.padding.left}
-                y={c.padding.top}
-                width={c.viewBox.width - c.padding.left - c.padding.right}
-                height={c.viewBox.height - c.padding.top - c.padding.bottom}
-                fill="transparent"
-                style={{ cursor: "crosshair" }}
-                {...handlers}
-              />
-            )}
+            {/* Drag capture area — always present so drag never loses the surface */}
+            <rect
+              x={c.padding.left}
+              y={c.padding.top}
+              width={c.viewBox.width - c.padding.left - c.padding.right}
+              height={c.viewBox.height - c.padding.top - c.padding.bottom}
+              fill="transparent"
+              style={{ cursor: isDragging ? "grabbing" : "crosshair" }}
+              {...handlers}
+            />
           </svg>
 
           {/* Hint */}

@@ -81,7 +81,7 @@ function V2Flow() {
 
       {/* Arrow 2 to transferFrom */}
       <path d="M 360 70 Q 440 30 520 70" fill="none" stroke="#6b9e6b" strokeWidth={2} markerEnd="url(#flowArrowGreen)" className="animate-dash" strokeDasharray="6 4" />
-      <text x={440} y={30} textAnchor="middle" fill="#6b9e6b" fontSize={8} fontFamily="var(--font-mono)">2. transferFrom(user, pair, amountIn)</text>
+      <text x={440} y={30} textAnchor="middle" fill="#6b9e6b" fontSize={7.5} fontFamily="var(--font-mono)">2. transferFrom(user, pair, amtIn)</text>
 
       {/* Token A */}
       <rect x={520} y={40} width={110} height={60} rx={10} fill="#6b9e6b" opacity={0.12} stroke="#6b9e6b" strokeWidth={1.5} />
@@ -188,7 +188,7 @@ function V3Flow() {
 
       {/* Arrow 3: Callback */}
       <path d="M 410 280 Q 500 280 560 250" fill="none" stroke="#c49a38" strokeWidth={2} markerEnd="url(#v3fArrowBrown)" className="animate-dash" strokeDasharray="6 4" />
-      <text x={490} y={260} textAnchor="middle" fill="#c49a38" fontSize={8} fontFamily="var(--font-mono)">3. swapCallback(amount0, amount1)</text>
+      <text x={490} y={260} textAnchor="middle" fill="#c49a38" fontSize={7.5} fontFamily="var(--font-mono)">3. swapCallback(amt0, amt1)</text>
 
       {/* Callback box */}
       <rect x={500} y={200} width={180} height={80} rx={10} fill="#c49a38" opacity={0.1} stroke="#c49a38" strokeWidth={1.5} strokeDasharray="4 3" />
@@ -254,7 +254,7 @@ function V4Flow() {
       <rect x={220} y={20} width={350} height={80} rx={12} fill="#8b5cf6" opacity={0.06} stroke="#8b5cf6" strokeWidth={2} />
       <text x={230} y={40} fill="#8b5cf6" fontSize={10} fontWeight={700}>POOLMANAGER (Singleton)</text>
       <text x={395} y={60} textAnchor="middle" fill="#7c3aed" fontSize={13} fontWeight={700} fontFamily="var(--font-mono)">unlock(data)</text>
-      <text x={395} y={78} textAnchor="middle" fill="#7c3aed" fontSize={9} fontFamily="var(--font-mono)">Lock.unlock() then IUnlockCallback(msg.sender).unlockCallback(data)</text>
+      <text x={395} y={78} textAnchor="middle" fill="#7c3aed" fontSize={8} fontFamily="var(--font-mono)">Lock.unlock() → IUnlockCallback(msg.sender).unlockCallback(data)</text>
 
       {/* Arrow 2: callback */}
       <line x1={395} y1={100} x2={395} y2={135} stroke="#8b5cf6" strokeWidth={2} markerEnd="url(#v4fArrow)" className="animate-dash" strokeDasharray="6 4" />
@@ -296,7 +296,7 @@ function V4Flow() {
       {/* Final check */}
       <rect x={220} y={380} width={350} height={60} rx={12} fill="#8b5cf6" opacity={0.06} stroke="#8b5cf6" strokeWidth={2} />
       <text x={395} y={405} textAnchor="middle" fill="#7c3aed" fontSize={12} fontWeight={700} fontFamily="var(--font-mono)">NonzeroDeltaCount == 0 ?</text>
-      <text x={395} y={425} textAnchor="middle" fill="#7c3aed" fontSize={9} fontFamily="var(--font-mono)">If no: revert CurrencyNotSettled(). If yes: Lock.lock() and return.</text>
+      <text x={395} y={425} textAnchor="middle" fill="#7c3aed" fontSize={8} fontFamily="var(--font-mono)">No → revert CurrencyNotSettled() | Yes → Lock.lock() and return</text>
 
       {/* Token transfer callout */}
       <rect x={20} y={450} width={300} height={55} rx={10} fill="#6b9e6b" opacity={0.08} stroke="#6b9e6b" strokeWidth={1.5} />

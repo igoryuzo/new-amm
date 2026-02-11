@@ -76,7 +76,7 @@ export function V3ConcentratedLiquidityChart() {
         ))}
       </div>
 
-      <div className="bg-cream-100 rounded-xl border border-cream-300 p-4">
+      <div className="bg-cream-100 rounded-xl border border-cream-300 p-4 overflow-x-auto">
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" preserveAspectRatio="xMidYMid meet">
           {/* Grid */}
           {[0, 50, 100, 150, 200].map((v) => {

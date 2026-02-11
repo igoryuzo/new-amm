@@ -6,27 +6,14 @@ interface Props {
   x: number;
   y: number;
   isDragging: boolean;
-  handlers: {
-    onPointerDown: (e: React.PointerEvent) => void;
-    onPointerMove: (e: React.PointerEvent) => void;
-    onPointerUp: () => void;
-  };
 }
 
-export function DraggablePoint({ x, y, isDragging, handlers }: Props) {
+export function DraggablePoint({ x, y, isDragging }: Props) {
   const sx = scaleX(x);
   const sy = scaleY(y);
 
   return (
-    <g style={{ cursor: isDragging ? "grabbing" : "grab" }}>
-      {/* Larger invisible hit target */}
-      <circle
-        cx={sx}
-        cy={sy}
-        r={20}
-        fill="transparent"
-        {...handlers}
-      />
+    <g style={{ pointerEvents: "none" }}>
       {/* Glow */}
       <circle
         cx={sx}
